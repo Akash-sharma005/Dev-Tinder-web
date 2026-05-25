@@ -1,29 +1,56 @@
 import React from "react";
 
 const UserCard = ({ user }) => {
-  const { firstName, lastName, photoUrl, age, gender, about } = user;
-  console.log(user)
- 
+
+  const {
+    firstName,
+    lastName,
+    photoUrl,
+    age,
+    gender,
+    about
+  } = user;
+
   return (
-    <div class="card bg-base-300 w-83 shadow-2xl">
+
+    <div className="card bg-base-300 w-[380px] h-full shadow-2xl rounded-2xl">
+
       <figure>
         <img
           src={photoUrl}
-          alt="Shoes"
-          className="w-xl h-72"
+          alt="photo"
+          className="w-full h-80  rounded-t-2xl"
         />
       </figure>
-      <div class="card-body mt-3">
-        <h2 class="card-title">{firstName + " " + lastName}</h2>
+
+      <div className="card-body flex flex-col">
+
+        <h2 className="card-title text-2xl">
+          {firstName + " " + lastName}
+        </h2>
+
         <p>
-         {about}
+          {age + ", " + gender}
         </p>
-        <div class="card-actions justify-center my-4">
-          <button class="btn btn-primary">Ignore</button>
-          <button class="btn btn-secondary">Interested</button>
+
+        <p className="mt-4 overflow-hidden line-clamp-5">
+          {about}
+        </p>
+
+        <div className="card-actions justify-center mt-auto pt-6">
+
+          <button className="btn btn-primary">
+            Ignore
+          </button>
+
+          <button className="btn btn-secondary">
+            Interested
+          </button>
 
         </div>
+
       </div>
+
     </div>
   );
 };
