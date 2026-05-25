@@ -32,17 +32,23 @@ const Connections = () => {
       <div className=" text-center my-10">
         <h1 className="text-bold text-3xl text-white">Connections</h1>
         {connections.map((connection) => {
-          const { firstName, lastName, photoUrl, age, gender, about } = connection;
+          const { _id,firstName, lastName, photoUrl, age, gender, about } =
+            connection;
           return (
-            <div className="m-4 p-4 rounded-xl bg-base-300 flex gap-5 max-w-1/2 mx-auto">
+            <div key={_id}className="m-4 p-4 rounded-xl bg-base-300 flex gap-5 max-w-1/2 mx-auto">
               <div className="mt-3.5">
-                <img alt="photo" className="w-20 h-20 rounded-full" src={photoUrl} />
+                <img
+                  alt="photo"
+                  className="w-20 h-20 rounded-full"
+                  src={photoUrl}
+                />
               </div>
               <div className="text-left m-4">
-                <h2 className="font-bold text-lg">{firstName + " " + lastName}</h2>
+                <h2 className="font-bold text-lg">
+                  {firstName + " " + lastName}
+                </h2>
                 {age && gender && <p>{age + ", " + gender}</p>}
                 <h2>{about}</h2>
-                
               </div>
             </div>
           );
