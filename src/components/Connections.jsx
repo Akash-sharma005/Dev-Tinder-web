@@ -15,7 +15,9 @@ const Connections = () => {
       });
       dispatch(addConnections(res.data.data));
     } catch (err) {
-      console.error(err.message);
+      if (err.response?.data?.message === "Connection not found..") {
+        dispatch(addConnections([]));
+      }
     }
   };
 
@@ -32,10 +34,13 @@ const Connections = () => {
       <div className=" text-center my-10">
         <h1 className="text-bold text-3xl text-white">Connections</h1>
         {connections.map((connection) => {
-          const { _id,firstName, lastName, photoUrl, age, gender, about } =
+          const { _id, firstName, lastName, photoUrl, age, gender, about } =
             connection;
           return (
-            <div key={_id}className="m-4 p-4 rounded-xl bg-base-300 flex gap-5 max-w-1/2 mx-auto">
+            <div
+              key={_id}
+              className="m-4 p-4 rounded-xl bg-base-300 flex gap-5 max-w-1/2 mx-auto"
+            >
               <div className="mt-3.5">
                 <img
                   alt="photo"
