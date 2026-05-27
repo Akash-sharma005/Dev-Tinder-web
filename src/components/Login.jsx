@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
-import { BASE_URL } from "../utils/constant";
+import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
   const [firstName, setFirstName] = useState("");
@@ -34,14 +34,18 @@ const Login = () => {
 
   const handleSignUp = async () => {
     try {
-      const res = await axios.post(BASE_URL + "/signup",{firstName,lastName,emailId,password} , {
-        withCredentials: true,
-      });
+      const res = await axios.post(
+        BASE_URL + "/signup",
+        { firstName, lastName, emailId, password },
+        {
+          withCredentials: true,
+        },
+      );
       console.log(res.data);
-      dispatch(addUser(res.data.data))
-      return navigate("/profile")
+      dispatch(addUser(res.data.data));
+      return navigate("/profile");
     } catch (err) {
-            setError(err?.response?.data || "Something went wrong");
+      setError(err?.response?.data || "Something went wrong");
     }
   };
 

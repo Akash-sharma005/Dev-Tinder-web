@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { BASE_URL } from "../utils/constant";
+import { BASE_URL } from "../utils/constants";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../utils/userSlice";
