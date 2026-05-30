@@ -1,11 +1,11 @@
-import React, { useEffect } from "react";
-import Navbar from "./Navbar";
-import { Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
+import NavBar from "./NavBar";
 import Footer from "./Footer";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { useEffect } from "react";
 
 const Body = () => {
   const dispatch = useDispatch();
@@ -13,7 +13,7 @@ const Body = () => {
   const userData = useSelector((store) => store.user);
 
   const fetchUser = async () => {
-    if(userData) return ;
+    if (userData) return;
     try {
       const res = await axios.get(BASE_URL + "/profile/view", {
         withCredentials: true,
@@ -28,18 +28,15 @@ const Body = () => {
   };
 
   useEffect(() => {
-    if (!userData) {
-      fetchUser();
-    }
+    fetchUser();
   }, []);
 
   return (
     <div>
-      <Navbar />
+      <NavBar />
       <Outlet />
       <Footer />
     </div>
   );
 };
-
 export default Body;
