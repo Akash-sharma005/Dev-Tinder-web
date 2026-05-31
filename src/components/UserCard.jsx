@@ -16,7 +16,7 @@ const UserCard = ({ user }) => {
       );
       dispatch(removeUserFromFeed(userId));
     } catch (err) {
-      console.log(err.response?.data || err.message);
+      console.log("ERROR RESPONSE:", err.response?.data?.message);
     }
   };
 
